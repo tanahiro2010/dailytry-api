@@ -1,0 +1,17 @@
+{
+  "name": "dailytry-api",
+  "module": "src/index.ts",
+  "type": "module",
+  "scripts": {
+    "generate": "bun scripts/generate-schema.ts",
+    "test": "bun test",
+    "typecheck": "bun check"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "graphql": "^17.1.0"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  }
+}
