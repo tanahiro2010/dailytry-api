@@ -2,6 +2,11 @@
   "name": "dailytry-api",
   "version": "0.1.0",
   "description": "Unofficial API client for DAILY TRY (https://student.dailytry.trygroup.co.jp/)",
+  "homepage": "https://tanahiro2010.github.io/dailytry-api/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tanahiro2010/dailytry-api.git"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -26,11 +31,15 @@
     "prepublishOnly": "bun run typecheck && bun test && bun run build",
     "generate": "bun scripts/generate-schema.ts",
     "test": "bun test",
-    "typecheck": "bun check"
+    "typecheck": "bun check",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs"
   },
   "devDependencies": {
     "@types/bun": "latest",
     "graphql": "^17.1.0",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vitepress": "^1.6.4"
   }
 }

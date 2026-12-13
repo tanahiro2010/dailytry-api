@@ -3,6 +3,8 @@
 [DAILY TRY 生徒用サイト](https://student.dailytry.trygroup.co.jp/) の API ラッパーです。
 バックエンドは `https://backend.dailytry.trygroup.co.jp` の GraphQL API で、ログイン時に返る JWT を Bearer トークンとして送ります。
 
+ドキュメント: https://tanahiro2010.github.io/dailytry-api/
+
 ## 使い方
 
 ```ts
