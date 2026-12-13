@@ -1,17 +1,36 @@
 {
   "name": "dailytry-api",
-  "module": "src/index.ts",
+  "version": "0.1.0",
+  "description": "Unofficial API client for DAILY TRY (https://student.dailytry.trygroup.co.jp/)",
   "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "dailytry",
+    "trygroup",
+    "graphql",
+    "api-client"
+  ],
   "scripts": {
+    "build": "bun build src/index.ts --outdir dist --target node --format esm && tsc -p tsconfig.build.json",
+    "prepublishOnly": "bun run typecheck && bun test && bun run build",
     "generate": "bun scripts/generate-schema.ts",
     "test": "bun test",
     "typecheck": "bun check"
   },
   "devDependencies": {
     "@types/bun": "latest",
-    "graphql": "^17.1.0"
-  },
-  "peerDependencies": {
-    "typescript": "^7"
+    "graphql": "^17.1.0",
+    "typescript": "^7.0.2"
   }
 }
