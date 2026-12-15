@@ -27,7 +27,7 @@
     "api-client"
   ],
   "scripts": {
-    "build": "bun build src/index.ts --outdir dist --target node --format esm && tsc -p tsconfig.build.json",
+    "build": "rm -rf dist && bun build src/index.ts --outdir dist --target node --format esm && tsc -p tsconfig.build.json",
     "prepublishOnly": "bun run typecheck && bun test && bun run build",
     "generate": "bun scripts/generate-schema.ts && bun scripts/generate-operations.ts",
     "test": "bun test",
