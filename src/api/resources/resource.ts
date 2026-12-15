@@ -33,15 +33,15 @@ export abstract class Resource {
 }
 
 /** Mutations report failures in their payload's `errors` field instead of GraphQL errors. */
-export function throwIfMutationFailed(payload: { errors: MutationErrorEntry[] }): void {
-  if (payload.errors.length > 0) throw new DailyTryMutationError(payload.errors);
+export function throwIfMutationFailed(payload: { errors: MutationErrorEntry[] | null }): void {
+  if (payload.errors && payload.errors.length > 0) throw new DailyTryMutationError(payload.errors);
 }
 
 /**
  * Returns the record a mutation created or changed.
  * Throws when the payload has errors, or when the backend returned no record without saying why.
  */
-export function mutationResult<T>(payload: { errors: MutationErrorEntry[] }, record: T | null | undefined): T {
+export function mutationResult<T>(payload: { errors: MutationErrorEntry[] | null }, record: T | null | undefined): T {
   throwIfMutationFailed(payload);
   if (record == null) {
     throw new DailyTryMutationError([{ name: "result", type: "missing", message: "The mutation returned no result" }]);

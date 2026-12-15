@@ -92,3 +92,31 @@ describe("exams", () => {
     expect(requests[0]!.body.variables.input).toEqual({ studentId: "12345", studentExamId: "to", originalStudentExamId: "from" });
   });
 });
+
+describe("questions", () => {
+  test("search sends the unit level and the student", async () => {
+    const result = { totalCount: 0, nodes: [], pageInfo: {} };
+    const { requests } = mockFetch([{ body: { data: { searchQuestions: result } } }]);
+
+    await client().questions.search({ unitId: "u1", hierarchy: 6, gradeCode: "8" });
+    expect(requests[0]!.body.variables).toMatchObject({ unitId: "u1", searchHierarchy: 6, gradeCode: "8", studentId: "12345", first: 20 });
+  });
+
+  test("unitHierarchy picks the deepest level a unit has", async () => {
+    const { unitHierarchy } = await import("../src/index.ts");
+    expect(unitHierarchy({ middleUnit: "方程式", smallUnit: "一次方程式" })).toBe(6);
+    expect(unitHierarchy({ middleUnit: "方程式", smallUnit: null })).toBe(5);
+    expect(unitHierarchy({ middleUnit: null, smallUnit: null })).toBe(4);
+  });
+});
+
+describe("bookmarks", () => {
+  test("treats null errors as success", async () => {
+    const { requests } = mockFetch([
+      { body: { data: { questionBookmarks: { bookmarkedQuestionIds: ["q1"], unbookmarkedQuestionIds: [], errors: null } } } },
+    ]);
+
+    await client().bookmarks.addQuestions(["q1"]);
+    expect(requests[0]!.body.variables.input).toEqual({ bookmarkOn: ["q1"] });
+  });
+});

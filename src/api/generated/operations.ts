@@ -14,8 +14,11 @@ import type {
   DifficultyLevelEnum,
   HomeworkLoadEnum,
   LastTargetReviewEnum,
+  LearnerEnum,
   MotivationEnum,
+  PastExamBookmarksInput,
   PastExamTypeEnum,
+  QuestionBookmarksInput,
   QuestionDifficultyEnum,
   RecordProgressOnStudentObjectiveInput,
   RegisterStudentExamResultInput,
@@ -33,6 +36,7 @@ import type {
   StudentExamKindEnum,
   StudentGoalStatusEnum,
   StudentObjectiveStatusEnum,
+  StudentSetFavoriteTextbooksInput,
   StudentTodoStatusEnum,
   StudentTodoTypeEnum,
   StudentTodoUnderstandingLevelEnum,
@@ -47,6 +51,160 @@ import type {
   UpdateStudentObjectiveInput,
   UpdateStudentPasswordInput,
 } from "./schema.ts";
+
+/** src/api/documents/bookmarks.ts `BOOKMARKED_PAST_EXAMS` */
+export type BookmarkedPastExamsQuery = {
+  bookmarkedPastExamQuestions: {
+    nodes: Array<{
+      id: Scalars["ID"];
+      source: SourceEnum;
+      mainQuestionNumber: Scalars["Int"];
+      school: {
+        id: Scalars["ID"];
+        codeObunsha: Scalars["String"] | null;
+        codeEisyun: Scalars["String"] | null;
+        name: Scalars["String"];
+        nameKana: Scalars["String"];
+        shortName: Scalars["String"] | null;
+        schoolType: SchoolTypeEnum;
+        classification: ClassificationEnum;
+        isCommonTest: Scalars["Boolean"];
+      };
+      schoolFacultyName: Scalars["String"] | null;
+      schoolDepartmentName: Scalars["String"] | null;
+      examName: Scalars["String"] | null;
+      examDate: Scalars["String"] | null;
+      examYear: Scalars["Int"] | null;
+      subject: SearchSubjectEnum | null;
+      universityIndividualCourse: UniversityIndividualCourseEnum | null;
+      commonTestCourse: CommonTestCourseEnum | null;
+      pastExamType: PastExamTypeEnum | null;
+      isPrintable: Scalars["Boolean"];
+      isBookmarked: Scalars["Boolean"];
+      pastExamQuestionImages: {
+        image: Scalars["String"];
+        displayNumber: Scalars["Int"];
+      }[] | null;
+    } | null> | null;
+    pageInfo: {
+      startCursor: Scalars["String"] | null;
+      endCursor: Scalars["String"] | null;
+      hasNextPage: Scalars["Boolean"];
+      hasPreviousPage: Scalars["Boolean"];
+    };
+  };
+};
+
+export type BookmarkedPastExamsVariables = {
+  first?: Scalars["Int"] | null;
+  after?: Scalars["String"] | null;
+};
+
+/** src/api/documents/bookmarks.ts `BOOKMARKED_QUESTIONS` */
+export type BookmarkedQuestionsQuery = {
+  bookmarkedQuestions: {
+    totalCount: Scalars["Int"];
+    nodes: Array<{
+      id: Scalars["ID"];
+      section: Scalars["String"] | null;
+      chapter: Scalars["String"] | null;
+      chapterName: Scalars["String"];
+      questionTitle: Scalars["String"] | null;
+      difficulty: QuestionDifficultyEnum;
+      displayNumber: Scalars["Int"];
+      startPageNumber: Scalars["Int"];
+      mainQuestionNumber: Scalars["Int"] | null;
+      gradeCodes: Scalars["String"];
+      isEnabled: Scalars["Boolean"];
+      hasExplanation: Scalars["Boolean"];
+      isPrintable: Scalars["Boolean"];
+      isBookmarked: Scalars["Boolean"];
+      questionTags: {
+        questionPurposeTypes: {
+          id: Scalars["ID"];
+          nameForStudent: Scalars["String"];
+        }[] | null;
+        questionTypes: {
+          id: Scalars["ID"];
+          name: Scalars["String"];
+        }[] | null;
+        questionAnswerTypes: {
+          id: Scalars["ID"];
+          name: Scalars["String"];
+        }[] | null;
+      };
+      questionImages: {
+        image: Scalars["String"];
+        displayNumber: Scalars["Int"];
+      }[];
+      textbook: {
+        id: Scalars["ID"];
+        title: Scalars["String"];
+        titleKana: Scalars["String"];
+        gradeCodes: Scalars["String"];
+        subjects: SearchSubjectEnum[];
+        course: SearchCourseEnum | null;
+        difficulty: TextbookDifficultyEnum;
+        image: Scalars["String"] | null;
+        caption: Scalars["String"];
+        publisher: {
+          id: Scalars["ID"];
+          name: Scalars["String"];
+        };
+        releaseYear: Scalars["Int"] | null;
+      };
+    } | null> | null;
+    pageInfo: {
+      startCursor: Scalars["String"] | null;
+      endCursor: Scalars["String"] | null;
+      hasNextPage: Scalars["Boolean"];
+      hasPreviousPage: Scalars["Boolean"];
+    };
+  };
+};
+
+export type BookmarkedQuestionsVariables = {
+  gradeCode?: Scalars["String"] | null;
+  schoolType?: SchoolTypeEnum | null;
+  subject?: SearchSubjectEnum | null;
+  difficulty?: QuestionDifficultyEnum | null;
+  first?: Scalars["Int"] | null;
+  after?: Scalars["String"] | null;
+};
+
+/** src/api/documents/bookmarks.ts `SET_PAST_EXAM_BOOKMARKS` */
+export type SetPastExamBookmarksMutation = {
+  pastExamBookmarks: {
+    bookmarkedPastExamIds: Scalars["ID"][];
+    unbookmarkedPastExamIds: Scalars["ID"][];
+    errors: {
+      name: Scalars["String"];
+      type: Scalars["String"];
+      message: Scalars["String"];
+    }[] | null;
+  };
+};
+
+export type SetPastExamBookmarksVariables = {
+  input: PastExamBookmarksInput;
+};
+
+/** src/api/documents/bookmarks.ts `SET_QUESTION_BOOKMARKS` */
+export type SetQuestionBookmarksMutation = {
+  questionBookmarks: {
+    bookmarkedQuestionIds: Scalars["ID"][];
+    unbookmarkedQuestionIds: Scalars["ID"][];
+    errors: {
+      name: Scalars["String"];
+      type: Scalars["String"];
+      message: Scalars["String"];
+    }[] | null;
+  };
+};
+
+export type SetQuestionBookmarksVariables = {
+  input: QuestionBookmarksInput;
+};
 
 /** src/api/documents/exams.ts `COPY_EXAM_RESULTS` */
 export type CopyExamResultsMutation = {
@@ -896,6 +1054,532 @@ export type UpdateObjectiveVariables = {
   input: UpdateStudentObjectiveInput;
 };
 
+/** src/api/documents/questions.ts `ADJACENT_QUESTION` */
+export type AdjacentQuestionQuery = {
+  adjacentQuestion: {
+    id: Scalars["ID"];
+    section: Scalars["String"] | null;
+    chapter: Scalars["String"] | null;
+    chapterName: Scalars["String"];
+    questionTitle: Scalars["String"] | null;
+    difficulty: QuestionDifficultyEnum;
+    displayNumber: Scalars["Int"];
+    startPageNumber: Scalars["Int"];
+    mainQuestionNumber: Scalars["Int"] | null;
+    gradeCodes: Scalars["String"];
+    isEnabled: Scalars["Boolean"];
+    hasExplanation: Scalars["Boolean"];
+    isPrintable: Scalars["Boolean"];
+    isBookmarked: Scalars["Boolean"];
+    questionTags: {
+      questionPurposeTypes: {
+        id: Scalars["ID"];
+        nameForStudent: Scalars["String"];
+      }[] | null;
+      questionTypes: {
+        id: Scalars["ID"];
+        name: Scalars["String"];
+      }[] | null;
+      questionAnswerTypes: {
+        id: Scalars["ID"];
+        name: Scalars["String"];
+      }[] | null;
+    };
+    questionImages: {
+      image: Scalars["String"];
+      displayNumber: Scalars["Int"];
+    }[];
+    textbook: {
+      id: Scalars["ID"];
+      title: Scalars["String"];
+      titleKana: Scalars["String"];
+      gradeCodes: Scalars["String"];
+      subjects: SearchSubjectEnum[];
+      course: SearchCourseEnum | null;
+      difficulty: TextbookDifficultyEnum;
+      image: Scalars["String"] | null;
+      caption: Scalars["String"];
+      publisher: {
+        id: Scalars["ID"];
+        name: Scalars["String"];
+      };
+      releaseYear: Scalars["Int"] | null;
+    };
+    hasPrevious: Scalars["Boolean"];
+    hasNext: Scalars["Boolean"];
+  } | null;
+};
+
+export type AdjacentQuestionVariables = {
+  questionId: Scalars["ID"];
+  direction: Scalars["String"];
+};
+
+/** src/api/documents/questions.ts `QUESTIONS` */
+export type QuestionsQuery = {
+  questions: Array<{
+    id: Scalars["ID"];
+    section: Scalars["String"] | null;
+    chapter: Scalars["String"] | null;
+    chapterName: Scalars["String"];
+    questionTitle: Scalars["String"] | null;
+    difficulty: QuestionDifficultyEnum;
+    displayNumber: Scalars["Int"];
+    startPageNumber: Scalars["Int"];
+    mainQuestionNumber: Scalars["Int"] | null;
+    gradeCodes: Scalars["String"];
+    isEnabled: Scalars["Boolean"];
+    hasExplanation: Scalars["Boolean"];
+    isPrintable: Scalars["Boolean"];
+    isBookmarked: Scalars["Boolean"];
+    questionTags: {
+      questionPurposeTypes: {
+        id: Scalars["ID"];
+        nameForStudent: Scalars["String"];
+      }[] | null;
+      questionTypes: {
+        id: Scalars["ID"];
+        name: Scalars["String"];
+      }[] | null;
+      questionAnswerTypes: {
+        id: Scalars["ID"];
+        name: Scalars["String"];
+      }[] | null;
+    };
+    questionImages: {
+      image: Scalars["String"];
+      displayNumber: Scalars["Int"];
+    }[];
+    textbook: {
+      id: Scalars["ID"];
+      title: Scalars["String"];
+      titleKana: Scalars["String"];
+      gradeCodes: Scalars["String"];
+      subjects: SearchSubjectEnum[];
+      course: SearchCourseEnum | null;
+      difficulty: TextbookDifficultyEnum;
+      image: Scalars["String"] | null;
+      caption: Scalars["String"];
+      publisher: {
+        id: Scalars["ID"];
+        name: Scalars["String"];
+      };
+      releaseYear: Scalars["Int"] | null;
+    };
+  }>;
+};
+
+export type QuestionsVariables = {
+  questionIds: Scalars["ID"][];
+};
+
+/** src/api/documents/questions.ts `QUESTIONS_ON_PAGE` */
+export type QuestionsOnPageQuery = {
+  questionsFromSelectedPage: Array<{
+    id: Scalars["ID"];
+    section: Scalars["String"] | null;
+    chapter: Scalars["String"] | null;
+    chapterName: Scalars["String"];
+    questionTitle: Scalars["String"] | null;
+    difficulty: QuestionDifficultyEnum;
+    displayNumber: Scalars["Int"];
+    startPageNumber: Scalars["Int"];
+    mainQuestionNumber: Scalars["Int"] | null;
+    gradeCodes: Scalars["String"];
+    isEnabled: Scalars["Boolean"];
+    hasExplanation: Scalars["Boolean"];
+    isPrintable: Scalars["Boolean"];
+    isBookmarked: Scalars["Boolean"];
+    questionTags: {
+      questionPurposeTypes: {
+        id: Scalars["ID"];
+        nameForStudent: Scalars["String"];
+      }[] | null;
+      questionTypes: {
+        id: Scalars["ID"];
+        name: Scalars["String"];
+      }[] | null;
+      questionAnswerTypes: {
+        id: Scalars["ID"];
+        name: Scalars["String"];
+      }[] | null;
+    };
+    questionImages: {
+      image: Scalars["String"];
+      displayNumber: Scalars["Int"];
+    }[];
+    textbook: {
+      id: Scalars["ID"];
+      title: Scalars["String"];
+      titleKana: Scalars["String"];
+      gradeCodes: Scalars["String"];
+      subjects: SearchSubjectEnum[];
+      course: SearchCourseEnum | null;
+      difficulty: TextbookDifficultyEnum;
+      image: Scalars["String"] | null;
+      caption: Scalars["String"];
+      publisher: {
+        id: Scalars["ID"];
+        name: Scalars["String"];
+      };
+      releaseYear: Scalars["Int"] | null;
+    };
+    estimatedMinutes: Scalars["Int"] | null;
+  }> | null;
+};
+
+export type QuestionsOnPageVariables = {
+  textbookId: Scalars["ID"];
+  pageNumber: Scalars["Int"];
+};
+
+/** src/api/documents/questions.ts `QUESTION_ANSWER_IMAGES` */
+export type QuestionAnswerImagesQuery = {
+  questionAnswerImages: {
+    id: Scalars["ID"];
+    isEnabled: Scalars["Boolean"];
+    textBookImages: {
+      image: Scalars["String"];
+      pageNumber: Scalars["Int"];
+    }[];
+  };
+};
+
+export type QuestionAnswerImagesVariables = {
+  questionId: Scalars["ID"];
+};
+
+/** src/api/documents/questions.ts `QUESTION_FILTERS` */
+export type QuestionFiltersQuery = {
+  questionTypes: {
+    id: Scalars["ID"];
+    name: Scalars["String"];
+  }[];
+  questionAnswerTypes: {
+    id: Scalars["ID"];
+    name: Scalars["String"];
+  }[];
+  questionPurposeTypes: {
+    id: Scalars["ID"];
+    nameForStudent: Scalars["String"];
+  }[];
+};
+
+export type QuestionFiltersVariables = {
+  subject: SearchSubjectEnum;
+};
+
+/** src/api/documents/questions.ts `RECENT_QUESTIONS` */
+export type RecentQuestionsQuery = {
+  viewQuestionHistories: Array<{
+    viewedOn: Scalars["ISO8601Date"];
+    viewQuestion: {
+      id: Scalars["ID"];
+      section: Scalars["String"] | null;
+      chapter: Scalars["String"] | null;
+      chapterName: Scalars["String"];
+      questionTitle: Scalars["String"] | null;
+      difficulty: QuestionDifficultyEnum;
+      displayNumber: Scalars["Int"];
+      startPageNumber: Scalars["Int"];
+      mainQuestionNumber: Scalars["Int"] | null;
+      gradeCodes: Scalars["String"];
+      isEnabled: Scalars["Boolean"];
+      hasExplanation: Scalars["Boolean"];
+      isPrintable: Scalars["Boolean"];
+      isBookmarked: Scalars["Boolean"];
+      questionTags: {
+        questionPurposeTypes: {
+          id: Scalars["ID"];
+          nameForStudent: Scalars["String"];
+        }[] | null;
+        questionTypes: {
+          id: Scalars["ID"];
+          name: Scalars["String"];
+        }[] | null;
+        questionAnswerTypes: {
+          id: Scalars["ID"];
+          name: Scalars["String"];
+        }[] | null;
+      };
+      questionImages: {
+        image: Scalars["String"];
+        displayNumber: Scalars["Int"];
+      }[];
+      textbook: {
+        id: Scalars["ID"];
+        title: Scalars["String"];
+        titleKana: Scalars["String"];
+        gradeCodes: Scalars["String"];
+        subjects: SearchSubjectEnum[];
+        course: SearchCourseEnum | null;
+        difficulty: TextbookDifficultyEnum;
+        image: Scalars["String"] | null;
+        caption: Scalars["String"];
+        publisher: {
+          id: Scalars["ID"];
+          name: Scalars["String"];
+        };
+        releaseYear: Scalars["Int"] | null;
+      };
+    };
+  }>;
+};
+
+export type RecentQuestionsVariables = Record<string, never>;
+
+/** src/api/documents/questions.ts `SEARCH_GRADES` */
+export type SearchGradesQuery = {
+  searchSchoolTypes: {
+    schoolType: SchoolTypeEnum;
+    searchGrades: {
+      gradeCode: Scalars["ID"];
+      gradeName: Scalars["String"];
+      gradeShortName: Scalars["String"];
+      searchSubjects: {
+        subject: SearchSubjectEnum;
+        courses: SearchCourseEnum[];
+      }[];
+    }[];
+  }[];
+  searchGrades: {
+    gradeCode: Scalars["ID"];
+    gradeName: Scalars["String"];
+    gradeShortName: Scalars["String"];
+    searchSubjects: {
+      subject: SearchSubjectEnum;
+      courses: SearchCourseEnum[];
+    }[];
+  }[];
+};
+
+export type SearchGradesVariables = Record<string, never>;
+
+/** src/api/documents/questions.ts `SEARCH_HISTORY` */
+export type SearchHistoryQuery = {
+  searchWordsHistories: Array<{
+    type: Scalars["String"];
+    id: Scalars["ID"];
+    name: Scalars["String"] | null;
+    gradeCode: Scalars["String"] | null;
+    schoolType: SchoolTypeEnum | null;
+    subject: SearchSubjectEnum | null;
+    course: SearchCourseEnum | null;
+    largeUnit: Scalars["String"] | null;
+    middleUnit: Scalars["String"] | null;
+    smallUnit: Scalars["String"] | null;
+    hitHierarchy: Scalars["Int"] | null;
+  }>;
+};
+
+export type SearchHistoryVariables = Record<string, never>;
+
+/** src/api/documents/questions.ts `SEARCH_QUESTIONS` */
+export type SearchQuestionsQuery = {
+  searchQuestions: {
+    totalCount: Scalars["Int"];
+    nodes: Array<{
+      id: Scalars["ID"];
+      section: Scalars["String"] | null;
+      chapter: Scalars["String"] | null;
+      chapterName: Scalars["String"];
+      questionTitle: Scalars["String"] | null;
+      difficulty: QuestionDifficultyEnum;
+      displayNumber: Scalars["Int"];
+      startPageNumber: Scalars["Int"];
+      mainQuestionNumber: Scalars["Int"] | null;
+      gradeCodes: Scalars["String"];
+      isEnabled: Scalars["Boolean"];
+      hasExplanation: Scalars["Boolean"];
+      isPrintable: Scalars["Boolean"];
+      isBookmarked: Scalars["Boolean"];
+      questionTags: {
+        questionPurposeTypes: {
+          id: Scalars["ID"];
+          nameForStudent: Scalars["String"];
+        }[] | null;
+        questionTypes: {
+          id: Scalars["ID"];
+          name: Scalars["String"];
+        }[] | null;
+        questionAnswerTypes: {
+          id: Scalars["ID"];
+          name: Scalars["String"];
+        }[] | null;
+      };
+      questionImages: {
+        image: Scalars["String"];
+        displayNumber: Scalars["Int"];
+      }[];
+      textbook: {
+        id: Scalars["ID"];
+        title: Scalars["String"];
+        titleKana: Scalars["String"];
+        gradeCodes: Scalars["String"];
+        subjects: SearchSubjectEnum[];
+        course: SearchCourseEnum | null;
+        difficulty: TextbookDifficultyEnum;
+        image: Scalars["String"] | null;
+        caption: Scalars["String"];
+        publisher: {
+          id: Scalars["ID"];
+          name: Scalars["String"];
+        };
+        releaseYear: Scalars["Int"] | null;
+      };
+      understandingLevel: StudentTodoUnderstandingLevelEnum | null;
+      hasRegistered: Scalars["Boolean"] | null;
+    } | null> | null;
+    pageInfo: {
+      startCursor: Scalars["String"] | null;
+      endCursor: Scalars["String"] | null;
+      hasNextPage: Scalars["Boolean"];
+      hasPreviousPage: Scalars["Boolean"];
+    };
+  };
+};
+
+export type SearchQuestionsVariables = {
+  unitId: Scalars["ID"];
+  searchHierarchy: Scalars["Int"];
+  gradeCode?: Scalars["String"] | null;
+  schoolType?: SchoolTypeEnum | null;
+  difficulty?: QuestionDifficultyEnum | null;
+  questionPurposeTypeIds?: Scalars["ID"][] | null;
+  questionTypeIds?: Scalars["ID"][] | null;
+  questionAnswerTypeIds?: Scalars["ID"][] | null;
+  studentId?: Scalars["ID"] | null;
+  first?: Scalars["Int"] | null;
+  after?: Scalars["String"] | null;
+};
+
+/** src/api/documents/questions.ts `SIMILAR_QUESTIONS` */
+export type SimilarQuestionsQuery = {
+  searchSimilarQuestions: {
+    totalCount: Scalars["Int"];
+    nodes: Array<{
+      id: Scalars["ID"];
+      section: Scalars["String"] | null;
+      chapter: Scalars["String"] | null;
+      chapterName: Scalars["String"];
+      questionTitle: Scalars["String"] | null;
+      difficulty: QuestionDifficultyEnum;
+      displayNumber: Scalars["Int"];
+      startPageNumber: Scalars["Int"];
+      mainQuestionNumber: Scalars["Int"] | null;
+      gradeCodes: Scalars["String"];
+      isEnabled: Scalars["Boolean"];
+      hasExplanation: Scalars["Boolean"];
+      isPrintable: Scalars["Boolean"];
+      isBookmarked: Scalars["Boolean"];
+      questionTags: {
+        questionPurposeTypes: {
+          id: Scalars["ID"];
+          nameForStudent: Scalars["String"];
+        }[] | null;
+        questionTypes: {
+          id: Scalars["ID"];
+          name: Scalars["String"];
+        }[] | null;
+        questionAnswerTypes: {
+          id: Scalars["ID"];
+          name: Scalars["String"];
+        }[] | null;
+      };
+      questionImages: {
+        image: Scalars["String"];
+        displayNumber: Scalars["Int"];
+      }[];
+      textbook: {
+        id: Scalars["ID"];
+        title: Scalars["String"];
+        titleKana: Scalars["String"];
+        gradeCodes: Scalars["String"];
+        subjects: SearchSubjectEnum[];
+        course: SearchCourseEnum | null;
+        difficulty: TextbookDifficultyEnum;
+        image: Scalars["String"] | null;
+        caption: Scalars["String"];
+        publisher: {
+          id: Scalars["ID"];
+          name: Scalars["String"];
+        };
+        releaseYear: Scalars["Int"] | null;
+      };
+    } | null> | null;
+    pageInfo: {
+      startCursor: Scalars["String"] | null;
+      endCursor: Scalars["String"] | null;
+      hasNextPage: Scalars["Boolean"];
+      hasPreviousPage: Scalars["Boolean"];
+    };
+  };
+};
+
+export type SimilarQuestionsVariables = {
+  questionId: Scalars["ID"];
+  studentId?: Scalars["ID"] | null;
+  first?: Scalars["Int"] | null;
+  after?: Scalars["String"] | null;
+};
+
+/** src/api/documents/questions.ts `SUGGEST` */
+export type SuggestQuery = {
+  filteredUnits: Array<{
+    id: Scalars["ID"];
+    gradeCodes: Scalars["String"];
+    schoolType: SchoolTypeEnum;
+    subject: SearchSubjectEnum;
+    course: SearchCourseEnum | null;
+    largeUnit: Scalars["String"];
+    middleUnit: Scalars["String"] | null;
+    smallUnit: Scalars["String"] | null;
+    isAiExplanationEnabled: Scalars["Boolean"];
+    hitHierarchy: Scalars["Int"] | null;
+  }>;
+  filteredSchools: {
+    id: Scalars["ID"];
+    name: Scalars["String"];
+    schoolType: SchoolTypeEnum;
+  }[];
+  filteredTextbooks: {
+    id: Scalars["ID"];
+    title: Scalars["String"];
+  }[];
+};
+
+export type SuggestVariables = {
+  gradeCode?: Scalars["ID"] | null;
+  schoolType?: SchoolTypeEnum | null;
+  subject: SearchSubjectEnum;
+  course?: SearchCourseEnum | null;
+  inputText: Scalars["String"];
+};
+
+/** src/api/documents/questions.ts `UNITS` */
+export type UnitsQuery = {
+  searchUnits: {
+    units: Array<{
+      id: Scalars["ID"];
+      gradeCodes: Scalars["String"];
+      schoolType: SchoolTypeEnum;
+      subject: SearchSubjectEnum;
+      course: SearchCourseEnum | null;
+      largeUnit: Scalars["String"];
+      middleUnit: Scalars["String"] | null;
+      smallUnit: Scalars["String"] | null;
+      isAiExplanationEnabled: Scalars["Boolean"];
+    }>;
+  } | null;
+};
+
+export type UnitsVariables = {
+  gradeCode?: Scalars["String"] | null;
+  schoolType?: SchoolTypeEnum | null;
+  subject: SearchSubjectEnum;
+  course?: SearchCourseEnum | null;
+};
+
 /** src/api/documents/schedules.ts `NEXT_TEACHING_SCHEDULE` */
 export type NextTeachingScheduleQuery = {
   studentNextStudentTeachingSchedule: {
@@ -1414,6 +2098,235 @@ export type TeachingReportVariables = {
   studentId: Scalars["ID"];
   leapTeachingScheduleId: Scalars["ID"];
 };
+
+/** src/api/documents/textbooks.ts `FAVORITE_TEXTBOOKS` */
+export type FavoriteTextbooksQuery = {
+  studentFavoriteTextbooks: Array<{
+    id: Scalars["ID"];
+    title: Scalars["String"];
+    titleKana: Scalars["String"];
+    gradeCodes: Scalars["String"];
+    subjects: SearchSubjectEnum[];
+    course: SearchCourseEnum | null;
+    difficulty: TextbookDifficultyEnum;
+    image: Scalars["String"] | null;
+    caption: Scalars["String"];
+    publisher: {
+      id: Scalars["ID"];
+      name: Scalars["String"];
+    };
+    releaseYear: Scalars["Int"] | null;
+    learner: LearnerEnum;
+    genre: Scalars["String"] | null;
+    textbookPurposeTypes: {
+      id: Scalars["ID"];
+      name: Scalars["String"];
+    }[] | null;
+    isFavorite: Scalars["Boolean"];
+  }>;
+};
+
+export type FavoriteTextbooksVariables = {
+  studentId: Scalars["ID"];
+};
+
+/** src/api/documents/textbooks.ts `RECENT_TEXTBOOKS` */
+export type RecentTextbooksQuery = {
+  viewTextbookHistories: Array<{
+    lastPage: Scalars["Int"];
+    textbook: {
+      id: Scalars["ID"];
+      title: Scalars["String"];
+      titleKana: Scalars["String"];
+      gradeCodes: Scalars["String"];
+      subjects: SearchSubjectEnum[];
+      course: SearchCourseEnum | null;
+      difficulty: TextbookDifficultyEnum;
+      image: Scalars["String"] | null;
+      caption: Scalars["String"];
+      publisher: {
+        id: Scalars["ID"];
+        name: Scalars["String"];
+      };
+      releaseYear: Scalars["Int"] | null;
+      learner: LearnerEnum;
+      genre: Scalars["String"] | null;
+      textbookPurposeTypes: {
+        id: Scalars["ID"];
+        name: Scalars["String"];
+      }[] | null;
+      isFavorite: Scalars["Boolean"];
+    };
+  }>;
+};
+
+export type RecentTextbooksVariables = Record<string, never>;
+
+/** src/api/documents/textbooks.ts `SET_FAVORITE_TEXTBOOKS` */
+export type SetFavoriteTextbooksMutation = {
+  studentSetFavoriteTextbooks: {
+    favoriteTextbookIds: Scalars["ID"][];
+    unfavoriteTextbookIds: Scalars["ID"][];
+    errors: {
+      name: Scalars["String"];
+      type: Scalars["String"];
+      message: Scalars["String"];
+    }[];
+  };
+};
+
+export type SetFavoriteTextbooksVariables = {
+  input: StudentSetFavoriteTextbooksInput;
+};
+
+/** src/api/documents/textbooks.ts `TEXTBOOKS` */
+export type TextbooksQuery = {
+  textbookBooks: Array<{
+    id: Scalars["ID"];
+    title: Scalars["String"];
+    titleKana: Scalars["String"];
+    gradeCodes: Scalars["String"];
+    subjects: SearchSubjectEnum[];
+    course: SearchCourseEnum | null;
+    difficulty: TextbookDifficultyEnum;
+    image: Scalars["String"] | null;
+    caption: Scalars["String"];
+    publisher: {
+      id: Scalars["ID"];
+      name: Scalars["String"];
+    };
+    releaseYear: Scalars["Int"] | null;
+    learner: LearnerEnum;
+    genre: Scalars["String"] | null;
+    textbookPurposeTypes: {
+      id: Scalars["ID"];
+      name: Scalars["String"];
+    }[] | null;
+    isFavorite: Scalars["Boolean"];
+  }>;
+};
+
+export type TextbooksVariables = {
+  gradeCode: Scalars["String"];
+  subject: SearchSubjectEnum;
+  difficulty?: TextbookDifficultyEnum | null;
+  textbookPurposeTypeIds?: Scalars["ID"][] | null;
+};
+
+/** src/api/documents/textbooks.ts `TEXTBOOK_ANSWER_IMAGES` */
+export type TextbookAnswerImagesQuery = {
+  viewTextbookAnswerImages: {
+    id: Scalars["ID"];
+    pageNumber: Scalars["Int"];
+    image: Scalars["String"];
+  }[];
+};
+
+export type TextbookAnswerImagesVariables = {
+  textbookId: Scalars["ID"];
+  pageNumber: Scalars["Int"];
+};
+
+/** src/api/documents/textbooks.ts `TEXTBOOK_CONTENTS` */
+export type TextbookContentsQuery = {
+  viewTextbookContents: {
+    textbook: {
+      id: Scalars["ID"];
+      title: Scalars["String"];
+      titleKana: Scalars["String"];
+      gradeCodes: Scalars["String"];
+      subjects: SearchSubjectEnum[];
+      course: SearchCourseEnum | null;
+      difficulty: TextbookDifficultyEnum;
+      image: Scalars["String"] | null;
+      caption: Scalars["String"];
+      publisher: {
+        id: Scalars["ID"];
+        name: Scalars["String"];
+      };
+      releaseYear: Scalars["Int"] | null;
+      learner: LearnerEnum;
+      genre: Scalars["String"] | null;
+      textbookPurposeTypes: {
+        id: Scalars["ID"];
+        name: Scalars["String"];
+      }[] | null;
+      isFavorite: Scalars["Boolean"];
+    } | null;
+    textbookContents: {
+      id: Scalars["ID"];
+      chapterName: Scalars["String"];
+      startPageNumber: Scalars["Int"];
+      endPageNumber: Scalars["Int"];
+    }[] | null;
+  } | null;
+};
+
+export type TextbookContentsVariables = {
+  textbookId: Scalars["ID"];
+};
+
+/** src/api/documents/textbooks.ts `TEXTBOOK_PAGE` */
+export type TextbookPageQuery = {
+  viewTextbookImage: {
+    textbook: {
+      id: Scalars["ID"];
+      title: Scalars["String"];
+      titleKana: Scalars["String"];
+      gradeCodes: Scalars["String"];
+      subjects: SearchSubjectEnum[];
+      course: SearchCourseEnum | null;
+      difficulty: TextbookDifficultyEnum;
+      image: Scalars["String"] | null;
+      caption: Scalars["String"];
+      publisher: {
+        id: Scalars["ID"];
+        name: Scalars["String"];
+      };
+      releaseYear: Scalars["Int"] | null;
+      lastPageNumber: Scalars["Int"];
+      isRightOpening: Scalars["Boolean"];
+    } | null;
+    textbookContent: {
+      id: Scalars["ID"];
+      chapterName: Scalars["String"];
+      startPageNumber: Scalars["Int"];
+      endPageNumber: Scalars["Int"];
+    } | null;
+    prevTextbookContent: {
+      id: Scalars["ID"];
+      chapterName: Scalars["String"];
+      startPageNumber: Scalars["Int"];
+      endPageNumber: Scalars["Int"];
+    } | null;
+    nextTextbookContent: {
+      id: Scalars["ID"];
+      chapterName: Scalars["String"];
+      startPageNumber: Scalars["Int"];
+      endPageNumber: Scalars["Int"];
+    } | null;
+    textbookImage: {
+      id: Scalars["ID"];
+      pageNumber: Scalars["Int"];
+      image: Scalars["String"];
+    } | null;
+  };
+};
+
+export type TextbookPageVariables = {
+  textbookId: Scalars["ID"];
+  pageNumber?: Scalars["Int"] | null;
+};
+
+/** src/api/documents/textbooks.ts `TEXTBOOK_PURPOSE_TYPES` */
+export type TextbookPurposeTypesQuery = {
+  textbookPurposeTypes: {
+    id: Scalars["ID"];
+    name: Scalars["String"];
+  }[];
+};
+
+export type TextbookPurposeTypesVariables = Record<string, never>;
 
 /** src/api/documents/todos.ts `ADD_QUESTION_TODOS` */
 export type AddQuestionTodosMutation = {

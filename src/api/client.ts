@@ -8,15 +8,18 @@ import type {
   UpdatePasswordMutation,
   UpdatePasswordVariables,
 } from "./generated/operations.ts";
+import { BookmarksResource } from "./resources/bookmarks.ts";
 import { ExamsResource } from "./resources/exams.ts";
 import { GoalsResource } from "./resources/goals.ts";
 import { NotificationsResource } from "./resources/notifications.ts";
 import { ObjectivesResource } from "./resources/objectives.ts";
+import { QuestionsResource } from "./resources/questions.ts";
 import { throwIfMutationFailed } from "./resources/resource.ts";
 import { SchedulesResource } from "./resources/schedules.ts";
 import { StatsResource } from "./resources/stats.ts";
 import { StudentResource } from "./resources/student.ts";
 import { TeachingsResource } from "./resources/teachings.ts";
+import { TextbooksResource } from "./resources/textbooks.ts";
 import { TodosResource } from "./resources/todos.ts";
 
 export type DailyTryClientOptions = {
@@ -61,6 +64,12 @@ export class DailyTryClient extends ApiBase {
   readonly exams = new ExamsResource(this);
   /** Study time and completed todo counts (がんばったこと). */
   readonly stats = new StatsResource(this);
+  /** Textbooks on the bookshelf (本棚). */
+  readonly textbooks = new TextbooksResource(this);
+  /** Problem search (問題検索). */
+  readonly questions = new QuestionsResource(this);
+  /** Bookmarks (ブックマーク). */
+  readonly bookmarks = new BookmarksResource(this);
 
   constructor(token: string, options: DailyTryClientOptions = {}) {
     super(options.baseUrl ?? DEFAULT_BASE_URL);

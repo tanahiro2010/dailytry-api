@@ -1,3 +1,4 @@
+export type { BookmarkedPastExams, BookmarkedQuestions, BookmarkedQuestionsOptions } from "./bookmarks.ts";
 export type {
   Exam,
   ExamGrade,
@@ -32,3 +33,32 @@ export type {
   TodosByDeadlineOptions,
   TodoWithTeaching,
 } from "./todos.ts";
+export {
+  unitHierarchy,
+  type AdjacentQuestion,
+  type Question,
+  type QuestionAnswerImages,
+  type QuestionFilters,
+  type QuestionOnPage,
+  type QuestionSearchOptions,
+  type QuestionSearchResult,
+  type RecentQuestion,
+  type SearchGrades,
+  type SearchHistoryEntry,
+  type SearchScope,
+  type SimilarQuestions,
+  type Suggestions,
+  type SuggestOptions,
+  type Unit,
+  type UnitHierarchy,
+  type UnitsOptions,
+} from "./questions.ts";
+export type {
+  RecentTextbook,
+  Textbook,
+  TextbookContents,
+  TextbookImage,
+  TextbookListOptions,
+  TextbookPage,
+  TextbookPurposeType,
+} from "./textbooks.ts";
