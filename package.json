@@ -29,12 +29,13 @@
   "scripts": {
     "build": "bun build src/index.ts --outdir dist --target node --format esm && tsc -p tsconfig.build.json",
     "prepublishOnly": "bun run typecheck && bun test && bun run build",
-    "generate": "bun scripts/generate-schema.ts",
+    "generate": "bun scripts/generate-schema.ts && bun scripts/generate-operations.ts",
     "test": "bun test",
     "typecheck": "bun check",
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
-    "docs:preview": "vitepress preview docs"
+    "docs:preview": "vitepress preview docs",
+    "generate:operations": "bun scripts/generate-operations.ts"
   },
   "devDependencies": {
     "@types/bun": "latest",
