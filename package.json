@@ -1,6 +1,6 @@
 {
   "name": "dailytry-api",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Unofficial API client for DAILY TRY (https://student.dailytry.trygroup.co.jp/)",
   "homepage": "https://tanahiro2010.github.io/dailytry-api/",
   "repository": {
