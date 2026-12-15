@@ -8,6 +8,7 @@ import type {
   UpdatePasswordMutation,
   UpdatePasswordVariables,
 } from "./generated/operations.ts";
+import { AiResource } from "./resources/ai.ts";
 import { BookmarksResource } from "./resources/bookmarks.ts";
 import { ExamsResource } from "./resources/exams.ts";
 import { GoalsResource } from "./resources/goals.ts";
@@ -76,6 +77,8 @@ export class DailyTryClient extends ApiBase {
   readonly pastExams = new PastExamsResource(this);
   /** Printing at a classroom printer (印刷). */
   readonly print = new PrintResource(this);
+  /** AI hints and explanations (AI ヒント・AI 解説). */
+  readonly ai = new AiResource(this);
 
   constructor(token: string, options: DailyTryClientOptions = {}) {
     super(options.baseUrl ?? DEFAULT_BASE_URL);

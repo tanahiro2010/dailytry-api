@@ -53,6 +53,49 @@ import type {
   UpdateStudentPasswordInput,
 } from "./schema.ts";
 
+/** src/api/documents/ai.ts `SIMILAR_QUESTIONS_FOR_MATERIAL` */
+export type SimilarQuestionsForMaterialQuery = {
+  searchSimilarQuestionsForExternalMaterial: {
+    nodes: Array<{
+      id: Scalars["ID"];
+      displayNumber: Scalars["Int"];
+      startPageNumber: Scalars["Int"];
+      mainQuestionNumber: Scalars["Int"] | null;
+      isBookmarked: Scalars["Boolean"];
+      questionImages: {
+        image: Scalars["String"];
+        displayNumber: Scalars["Int"];
+      }[];
+      textbook: {
+        id: Scalars["ID"];
+        title: Scalars["String"];
+        image: Scalars["String"] | null;
+      };
+    } | null> | null;
+    pageInfo: {
+      endCursor: Scalars["String"] | null;
+      hasNextPage: Scalars["Boolean"];
+    };
+  };
+};
+
+export type SimilarQuestionsForMaterialVariables = {
+  externalMaterialId: Scalars["ID"];
+  gradeCode: Scalars["String"];
+  difficulty?: QuestionDifficultyEnum | null;
+  first?: Scalars["Int"] | null;
+  after?: Scalars["String"] | null;
+};
+
+/** src/api/documents/ai.ts `UNIT_POINT_IMAGES` */
+export type UnitPointImagesQuery = {
+  pointImageUrls: Scalars["String"][] | null;
+};
+
+export type UnitPointImagesVariables = {
+  unitId: Scalars["ID"];
+};
+
 /** src/api/documents/bookmarks.ts `BOOKMARKED_PAST_EXAMS` */
 export type BookmarkedPastExamsQuery = {
   bookmarkedPastExamQuestions: {

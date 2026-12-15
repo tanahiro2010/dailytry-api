@@ -1,3 +1,16 @@
+export type {
+  AiAnswer,
+  AiPollingOptions,
+  AiStatus,
+  AnalyzeMaterialOptions,
+  ExternalMaterial,
+  MaterialImage,
+  MaterialSession,
+  MaterialTodoOptions,
+  QuestionAiOptions,
+  QuestionHint,
+  SimilarQuestionsForMaterial,
+} from "./ai.ts";
 export type { BookmarkedPastExams, BookmarkedQuestions, BookmarkedQuestionsOptions } from "./bookmarks.ts";
 export type {
   Exam,
