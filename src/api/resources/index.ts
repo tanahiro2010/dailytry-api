@@ -1,3 +1,12 @@
+export type {
+  Exam,
+  ExamGrade,
+  ExamInput,
+  ExamResult,
+  ExamResultInput,
+  ExamSubjectCategory,
+  OptionalSubjectInput,
+} from "./exams.ts";
 export type { Goal, GoalDetail, GoalInput } from "./goals.ts";
 export type { Notification } from "./notifications.ts";
 export type { Badge, Objective, ObjectiveDetail, ObjectiveInput, SubjectCategory } from "./objectives.ts";

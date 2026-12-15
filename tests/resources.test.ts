@@ -72,3 +72,23 @@ describe("todos", () => {
     expect(requests[0]!.body.variables.input).toEqual({ questionIds: ["q1"], expiredOn: "2026-12-20", memoQuestion: "" });
   });
 });
+
+describe("exams", () => {
+  test("create maps the exam year and month", async () => {
+    const { requests } = mockFetch([{ body: { data: { bulkRegisterStudentExams: { studentExams: [], errors: [] } } } }]);
+
+    await client().exams.create("3", [{ kind: "REGULAR_EXAM", name: "2学期期末", examinedYear: 2026, examinedMonth: 12 }]);
+    expect(requests[0]!.body.variables.input).toEqual({
+      studentId: "12345",
+      gradeCode: "3",
+      studentExamAttributes: [{ kind: "REGULAR_EXAM", name: "2学期期末", examinedOnY: 2026, examinedOnM: 12 }],
+    });
+  });
+
+  test("copyResults copies from the first exam into the second", async () => {
+    const { requests } = mockFetch([{ body: { data: { bulkCopyStudentExamResults: { studentExamResults: [], errors: [] } } } }]);
+
+    await client().exams.copyResults("from", "to");
+    expect(requests[0]!.body.variables.input).toEqual({ studentId: "12345", studentExamId: "to", originalStudentExamId: "from" });
+  });
+});

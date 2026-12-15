@@ -8,6 +8,7 @@ import type {
   UpdatePasswordMutation,
   UpdatePasswordVariables,
 } from "./generated/operations.ts";
+import { ExamsResource } from "./resources/exams.ts";
 import { GoalsResource } from "./resources/goals.ts";
 import { NotificationsResource } from "./resources/notifications.ts";
 import { ObjectivesResource } from "./resources/objectives.ts";
@@ -56,6 +57,8 @@ export class DailyTryClient extends ApiBase {
   readonly goals = new GoalsResource(this);
   /** Objectives (目標). */
   readonly objectives = new ObjectivesResource(this);
+  /** Exam schedule and results (テスト). */
+  readonly exams = new ExamsResource(this);
   /** Study time and completed todo counts (がんばったこと). */
   readonly stats = new StatsResource(this);
 
