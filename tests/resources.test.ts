@@ -120,3 +120,14 @@ describe("bookmarks", () => {
     expect(requests[0]!.body.variables.input).toEqual({ bookmarkOn: ["q1"] });
   });
 });
+
+describe("print", () => {
+  test("submit throws when the backend reports failure", async () => {
+    mockFetch([
+      { body: { data: { submitPrintRequest: { success: false, message: "プリンターが見つかりません", pdfUrl: null, errors: [] } } } },
+    ]);
+    expect(
+      client().print.submit({ isClass: true, questionIds: ["q1"], todoType: "PRACTICE", includeExplanation: false }),
+    ).rejects.toThrow("プリンターが見つかりません");
+  });
+});

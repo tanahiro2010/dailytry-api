@@ -41,6 +41,7 @@ import type {
   StudentTodoTypeEnum,
   StudentTodoUnderstandingLevelEnum,
   StudentUpdateStudentTodoInput,
+  SubmitPrintRequestInput,
   TeachingSpeedEnum,
   TextbookDifficultyEnum,
   UnderstandingLevelEnum,
@@ -1052,6 +1053,333 @@ export type UpdateObjectiveMutation = {
 
 export type UpdateObjectiveVariables = {
   input: UpdateStudentObjectiveInput;
+};
+
+/** src/api/documents/past-exams.ts `COMMON_TEST_COURSES` */
+export type CommonTestCoursesQuery = {
+  commonTestCourses: {
+    commonTestCourses: CommonTestCourseEnum[];
+  };
+};
+
+export type CommonTestCoursesVariables = {
+  schoolId: Scalars["ID"];
+  examYear?: Scalars["Int"] | null;
+};
+
+/** src/api/documents/past-exams.ts `PAST_EXAMS` */
+export type PastExamsQuery = {
+  pastExams: Array<{
+    id: Scalars["ID"];
+    source: SourceEnum;
+    mainQuestionNumber: Scalars["Int"];
+    school: {
+      id: Scalars["ID"];
+      codeObunsha: Scalars["String"] | null;
+      codeEisyun: Scalars["String"] | null;
+      name: Scalars["String"];
+      nameKana: Scalars["String"];
+      shortName: Scalars["String"] | null;
+      schoolType: SchoolTypeEnum;
+      classification: ClassificationEnum;
+      isCommonTest: Scalars["Boolean"];
+    };
+    schoolFacultyName: Scalars["String"] | null;
+    schoolDepartmentName: Scalars["String"] | null;
+    examName: Scalars["String"] | null;
+    examDate: Scalars["String"] | null;
+    examYear: Scalars["Int"] | null;
+    subject: SearchSubjectEnum | null;
+    universityIndividualCourse: UniversityIndividualCourseEnum | null;
+    commonTestCourse: CommonTestCourseEnum | null;
+    pastExamType: PastExamTypeEnum | null;
+    isPrintable: Scalars["Boolean"];
+    isBookmarked: Scalars["Boolean"];
+    pastExamQuestionImages: {
+      image: Scalars["String"];
+      displayNumber: Scalars["Int"];
+    }[] | null;
+  }>;
+};
+
+export type PastExamsVariables = {
+  pastExamIds: Scalars["ID"][];
+};
+
+/** src/api/documents/past-exams.ts `PAST_EXAM_EXPLANATIONS` */
+export type PastExamExplanationsQuery = {
+  searchPastExamExplanationImages: {
+    nodes: Array<{
+      id: Scalars["ID"];
+      source: SourceEnum;
+      mainQuestionNumber: Scalars["Int"];
+      school: {
+        id: Scalars["ID"];
+        codeObunsha: Scalars["String"] | null;
+        codeEisyun: Scalars["String"] | null;
+        name: Scalars["String"];
+        nameKana: Scalars["String"];
+        shortName: Scalars["String"] | null;
+        schoolType: SchoolTypeEnum;
+        classification: ClassificationEnum;
+        isCommonTest: Scalars["Boolean"];
+      };
+      schoolFacultyName: Scalars["String"] | null;
+      schoolDepartmentName: Scalars["String"] | null;
+      examName: Scalars["String"] | null;
+      examDate: Scalars["String"] | null;
+      examYear: Scalars["Int"] | null;
+      subject: SearchSubjectEnum | null;
+      universityIndividualCourse: UniversityIndividualCourseEnum | null;
+      commonTestCourse: CommonTestCourseEnum | null;
+      pastExamType: PastExamTypeEnum | null;
+      isPrintable: Scalars["Boolean"];
+      isBookmarked: Scalars["Boolean"];
+      pastExamQuestionImages: {
+        image: Scalars["String"];
+        displayNumber: Scalars["Int"];
+      }[] | null;
+      pastExamExplanationImages: {
+        image: Scalars["String"];
+        displayNumber: Scalars["Int"];
+      }[] | null;
+    } | null> | null;
+    pageInfo: {
+      startCursor: Scalars["String"] | null;
+      endCursor: Scalars["String"] | null;
+      hasNextPage: Scalars["Boolean"];
+      hasPreviousPage: Scalars["Boolean"];
+    };
+  };
+};
+
+export type PastExamExplanationsVariables = {
+  codeObunsha?: Scalars["String"] | null;
+  codeEisyun?: Scalars["String"] | null;
+  examYear?: Scalars["Int"] | null;
+  subject?: SearchSubjectEnum | null;
+  universityIndividualCourse?: UniversityIndividualCourseEnum | null;
+  commonTestCourse?: CommonTestCourseEnum | null;
+  schoolFacultyName?: Scalars["String"] | null;
+  schoolDepartmentName?: Scalars["String"] | null;
+  examName?: Scalars["String"] | null;
+  first?: Scalars["Int"] | null;
+  after?: Scalars["String"] | null;
+};
+
+/** src/api/documents/past-exams.ts `PAST_EXAM_FACULTIES` */
+export type PastExamFacultiesQuery = {
+  examYearFaculties: {
+    examYear: Scalars["Int"];
+    schoolFacultyNames: Scalars["String"][];
+  }[];
+};
+
+export type PastExamFacultiesVariables = {
+  schoolId: Scalars["ID"];
+};
+
+/** src/api/documents/past-exams.ts `PAST_EXAM_NAMES_AND_SUBJECTS` */
+export type PastExamNamesAndSubjectsQuery = {
+  examNamesAndSubjects: Array<{
+    examName: Scalars["String"] | null;
+    subject: SearchSubjectEnum;
+  }>;
+};
+
+export type PastExamNamesAndSubjectsVariables = {
+  schoolId: Scalars["ID"];
+  examYear: Scalars["Int"];
+};
+
+/** src/api/documents/past-exams.ts `PAST_EXAM_SCHOOLS` */
+export type PastExamSchoolsQuery = {
+  pastExamSchools: Array<{
+    id: Scalars["ID"];
+    codeObunsha: Scalars["String"] | null;
+    codeEisyun: Scalars["String"] | null;
+    name: Scalars["String"];
+    nameKana: Scalars["String"];
+    shortName: Scalars["String"] | null;
+    schoolType: SchoolTypeEnum;
+    classification: ClassificationEnum;
+    isCommonTest: Scalars["Boolean"];
+  }>;
+};
+
+export type PastExamSchoolsVariables = {
+  schoolType?: SchoolTypeEnum | null;
+  isCommonTest?: Scalars["Boolean"] | null;
+};
+
+/** src/api/documents/past-exams.ts `PAST_EXAM_YEARS` */
+export type PastExamYearsQuery = {
+  examYears: {
+    examYears: Scalars["Int"][];
+  };
+};
+
+export type PastExamYearsVariables = {
+  schoolId: Scalars["ID"];
+};
+
+/** src/api/documents/past-exams.ts `RECENT_PAST_EXAMS` */
+export type RecentPastExamsQuery = {
+  viewPastExamHistories: Array<{
+    viewedOn: Scalars["ISO8601Date"];
+    pastExam: {
+      id: Scalars["ID"];
+      source: SourceEnum;
+      mainQuestionNumber: Scalars["Int"];
+      school: {
+        id: Scalars["ID"];
+        codeObunsha: Scalars["String"] | null;
+        codeEisyun: Scalars["String"] | null;
+        name: Scalars["String"];
+        nameKana: Scalars["String"];
+        shortName: Scalars["String"] | null;
+        schoolType: SchoolTypeEnum;
+        classification: ClassificationEnum;
+        isCommonTest: Scalars["Boolean"];
+      };
+      schoolFacultyName: Scalars["String"] | null;
+      schoolDepartmentName: Scalars["String"] | null;
+      examName: Scalars["String"] | null;
+      examDate: Scalars["String"] | null;
+      examYear: Scalars["Int"] | null;
+      subject: SearchSubjectEnum | null;
+      universityIndividualCourse: UniversityIndividualCourseEnum | null;
+      commonTestCourse: CommonTestCourseEnum | null;
+      pastExamType: PastExamTypeEnum | null;
+      isPrintable: Scalars["Boolean"];
+      isBookmarked: Scalars["Boolean"];
+      pastExamQuestionImages: {
+        image: Scalars["String"];
+        displayNumber: Scalars["Int"];
+      }[] | null;
+    };
+  }>;
+};
+
+export type RecentPastExamsVariables = Record<string, never>;
+
+/** src/api/documents/past-exams.ts `SEARCH_PAST_EXAMS` */
+export type SearchPastExamsQuery = {
+  searchPastExams: {
+    nodes: Array<{
+      id: Scalars["ID"];
+      source: SourceEnum;
+      mainQuestionNumber: Scalars["Int"];
+      school: {
+        id: Scalars["ID"];
+        codeObunsha: Scalars["String"] | null;
+        codeEisyun: Scalars["String"] | null;
+        name: Scalars["String"];
+        nameKana: Scalars["String"];
+        shortName: Scalars["String"] | null;
+        schoolType: SchoolTypeEnum;
+        classification: ClassificationEnum;
+        isCommonTest: Scalars["Boolean"];
+      };
+      schoolFacultyName: Scalars["String"] | null;
+      schoolDepartmentName: Scalars["String"] | null;
+      examName: Scalars["String"] | null;
+      examDate: Scalars["String"] | null;
+      examYear: Scalars["Int"] | null;
+      subject: SearchSubjectEnum | null;
+      universityIndividualCourse: UniversityIndividualCourseEnum | null;
+      commonTestCourse: CommonTestCourseEnum | null;
+      pastExamType: PastExamTypeEnum | null;
+      isPrintable: Scalars["Boolean"];
+      isBookmarked: Scalars["Boolean"];
+      pastExamQuestionImages: {
+        image: Scalars["String"];
+        displayNumber: Scalars["Int"];
+      }[] | null;
+      isEnabled: Scalars["Boolean"];
+      understandingLevel: StudentTodoUnderstandingLevelEnum | null;
+      hasRegistered: Scalars["Boolean"] | null;
+    } | null> | null;
+    pageInfo: {
+      startCursor: Scalars["String"] | null;
+      endCursor: Scalars["String"] | null;
+      hasNextPage: Scalars["Boolean"];
+      hasPreviousPage: Scalars["Boolean"];
+    };
+  };
+};
+
+export type SearchPastExamsVariables = {
+  codeObunsha?: Scalars["String"] | null;
+  codeEisyun?: Scalars["String"] | null;
+  examYear?: Scalars["Int"] | null;
+  subject?: SearchSubjectEnum | null;
+  universityIndividualCourse?: UniversityIndividualCourseEnum | null;
+  commonTestCourse?: CommonTestCourseEnum | null;
+  schoolFacultyName?: Scalars["String"] | null;
+  schoolDepartmentName?: Scalars["String"] | null;
+  examName?: Scalars["String"] | null;
+  first?: Scalars["Int"] | null;
+  after?: Scalars["String"] | null;
+};
+
+/** src/api/documents/past-exams.ts `UNIVERSITY_EXAM_CATEGORIES` */
+export type UniversityExamCategoriesQuery = {
+  examCategoryUniversityIndividualCourses: Array<{
+    examCategory: {
+      departmentName: Scalars["String"] | null;
+      examName: Scalars["String"] | null;
+      examDate: Scalars["String"] | null;
+    };
+    universityIndividualCourses: UniversityIndividualCourseEnum[];
+  }>;
+};
+
+export type UniversityExamCategoriesVariables = {
+  schoolId: Scalars["ID"];
+  examYear: Scalars["Int"];
+  schoolFacultyName: Scalars["String"];
+};
+
+/** src/api/documents/print.ts `PRINT_LOCATION` */
+export type PrintLocationQuery = {
+  printLocation: {
+    isClass: Scalars["Boolean"];
+  };
+};
+
+export type PrintLocationVariables = {
+  id: Scalars["ID"];
+};
+
+/** src/api/documents/print.ts `PRINT_OFFICE` */
+export type PrintOfficeQuery = {
+  printOffice: {
+    printCode: Scalars["ID"];
+    name: Scalars["String"];
+  } | null;
+};
+
+export type PrintOfficeVariables = {
+  printCode: Scalars["ID"];
+};
+
+/** src/api/documents/print.ts `SUBMIT_PRINT_REQUEST` */
+export type SubmitPrintRequestMutation = {
+  submitPrintRequest: {
+    success: Scalars["Boolean"];
+    message: Scalars["String"] | null;
+    pdfUrl: Scalars["String"] | null;
+    errors: {
+      name: Scalars["String"];
+      type: Scalars["String"];
+      message: Scalars["String"];
+    }[] | null;
+  };
+};
+
+export type SubmitPrintRequestVariables = {
+  input: SubmitPrintRequestInput;
 };
 
 /** src/api/documents/questions.ts `ADJACENT_QUESTION` */

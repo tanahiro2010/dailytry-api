@@ -33,6 +33,18 @@ export type {
   TodosByDeadlineOptions,
   TodoWithTeaching,
 } from "./todos.ts";
+export type {
+  PastExam,
+  PastExamExplanations,
+  PastExamFaculties,
+  PastExamNameAndSubject,
+  PastExamSchool,
+  PastExamSearchOptions,
+  PastExamSearchResult,
+  RecentPastExam,
+  UniversityExamCategory,
+} from "./past-exams.ts";
+export type { PrintOffice, PrintRequest, PrintResult } from "./print.ts";
 export {
   unitHierarchy,
   type AdjacentQuestion,

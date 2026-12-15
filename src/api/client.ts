@@ -13,6 +13,8 @@ import { ExamsResource } from "./resources/exams.ts";
 import { GoalsResource } from "./resources/goals.ts";
 import { NotificationsResource } from "./resources/notifications.ts";
 import { ObjectivesResource } from "./resources/objectives.ts";
+import { PastExamsResource } from "./resources/past-exams.ts";
+import { PrintResource } from "./resources/print.ts";
 import { QuestionsResource } from "./resources/questions.ts";
 import { throwIfMutationFailed } from "./resources/resource.ts";
 import { SchedulesResource } from "./resources/schedules.ts";
@@ -70,6 +72,10 @@ export class DailyTryClient extends ApiBase {
   readonly questions = new QuestionsResource(this);
   /** Bookmarks (ブックマーク). */
   readonly bookmarks = new BookmarksResource(this);
+  /** Past exams (過去問). */
+  readonly pastExams = new PastExamsResource(this);
+  /** Printing at a classroom printer (印刷). */
+  readonly print = new PrintResource(this);
 
   constructor(token: string, options: DailyTryClientOptions = {}) {
     super(options.baseUrl ?? DEFAULT_BASE_URL);
