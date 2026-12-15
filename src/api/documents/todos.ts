@@ -1,4 +1,4 @@
-import { MUTATION_ERRORS, PAGE_INFO, TEACHING_SCHEDULE_FIELDS } from "./fields.ts";
+import { MUTATION_ERRORS, PAGE_INFO, PAST_EXAM_FIELDS, QUESTION_FIELDS, TEACHING_SCHEDULE_FIELDS } from "./fields.ts";
 
 /** Fields shared by `StudentTodo` and `TodoList`. */
 const TODO_SUMMARY_FIELDS = `
@@ -114,6 +114,52 @@ export const DELETE_TODO = `
   mutation DeleteTodo($input: DeleteStudentTodoInput!) {
     deleteStudentTodo(input: $input) {
       studentTodo {
+        ${TODO_FIELDS}
+      }
+      ${MUTATION_ERRORS}
+    }
+  }
+`;
+
+export const TODO = `
+  query Todo($id: ID!) {
+    studentGuardianStudentTodo(id: $id) {
+      ${TODO_FIELDS}
+      difficulty
+      isExplanationIncluded
+      isExternalMaterialAiTodo
+      studentTeaching {
+        id
+        leapTeachingScheduleId
+      }
+      question {
+        ${QUESTION_FIELDS}
+      }
+      pastExam {
+        ${PAST_EXAM_FIELDS}
+      }
+    }
+  }
+`;
+
+export const TODO_ANSWER_IMAGES = `
+  query TodoAnswerImages($id: ID!) {
+    studentGuardianStudentTodoAnswerImages(id: $id) {
+      id
+      isEnabled
+      isExplanationIncluded
+      answerImageUrls {
+        image
+        displayNumber
+      }
+    }
+  }
+`;
+
+export const ADD_QUESTION_TODOS = `
+  mutation AddQuestionTodos($input: StudentCreateStudentTodosInput!) {
+    studentCreateStudentTodos(input: $input) {
+      studentTodos {
         ${TODO_FIELDS}
       }
       ${MUTATION_ERRORS}

@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, mock, spyOn, test } from "bun:test";
+import { afterEach, describe, expect, mock, test } from "bun:test";
 import {
   DailyTryAuthError,
   DailyTryClient,
@@ -7,33 +7,7 @@ import {
   DailyTryMutationError,
   decodeSessionToken,
 } from "../src/index.ts";
-
-function base64Url(value: object): string {
-  return Buffer.from(JSON.stringify(value)).toString("base64url");
-}
-
-function makeToken(claims: Record<string, unknown> = {}): string {
-  const payload = { sub: "12345", name: "山田 太郎", roles: ["student"], iat: 1, exp: 4_000_000_000, ...claims };
-  return `${base64Url({ alg: "HS256" })}.${base64Url(payload)}.signature`;
-}
-
-type RecordedRequest = { url: string; headers: Headers; body: any };
-
-function mockFetch(responses: Array<{ status?: number; body: unknown }>) {
-  const requests: RecordedRequest[] = [];
-  const queue = [...responses];
-  const fetchMock = spyOn(globalThis, "fetch").mockImplementation((async (input: any, init?: RequestInit) => {
-    requests.push({
-      url: String(input),
-      headers: new Headers(init?.headers),
-      body: init?.body ? JSON.parse(String(init.body)) : undefined,
-    });
-    const next = queue.shift();
-    if (!next) throw new Error("Unexpected fetch");
-    return new Response(JSON.stringify(next.body), { status: next.status ?? 200 });
-  }) as typeof fetch);
-  return { requests, fetchMock };
-}
+import { base64Url, makeToken, mockFetch } from "./helpers.ts";
 
 afterEach(() => {
   mock.restore();
@@ -92,7 +66,7 @@ describe("DailyTryClient requests", () => {
     const { requests } = mockFetch([{ body: { data: { student } } }]);
     const client = new DailyTryClient(makeToken());
 
-    expect(await client.getStudent()).toEqual(student as any);
+    expect(await client.student.get()).toEqual(student as any);
     expect(requests[0]!.url).toBe("https://backend.dailytry.trygroup.co.jp/graphql");
     expect(requests[0]!.headers.get("authorization")).toBe(`Bearer ${client.token}`);
     expect(requests[0]!.body.variables).toEqual({ studentId: "12345" });
@@ -109,7 +83,7 @@ describe("DailyTryClient requests", () => {
   test("throws DailyTryAuthError when the backend requires authentication", async () => {
     mockFetch([{ body: { errors: [{ message: "Authentication required", extensions: { code: "REQUIRE_AUTHENTICATION" } }] } }]);
     const client = new DailyTryClient(makeToken());
-    expect(client.getStudent()).rejects.toBeInstanceOf(DailyTryAuthError);
+    expect(client.student.get()).rejects.toBeInstanceOf(DailyTryAuthError);
   });
 
   test("throws DailyTryGraphQLError for other GraphQL errors", async () => {
@@ -123,7 +97,7 @@ describe("DailyTryClient requests", () => {
       { body: { data: { deleteStudentTodo: { studentTodo: null, errors: [{ name: "id", type: "invalid", message: "見つかりません" }] } } } },
     ]);
     const client = new DailyTryClient(makeToken());
-    expect(client.deleteTodo("1")).rejects.toBeInstanceOf(DailyTryMutationError);
+    expect(client.todos.delete("1")).rejects.toBeInstanceOf(DailyTryMutationError);
   });
 
   test("switches to the new token after a password change", async () => {

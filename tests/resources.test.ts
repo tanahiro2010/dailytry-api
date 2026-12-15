@@ -1,0 +1,74 @@
+import { afterEach, describe, expect, mock, test } from "bun:test";
+import { CALENDAR_STATUS_DIVISIONS, DailyTryClient, DailyTryMutationError } from "../src/index.ts";
+import { makeToken, mockFetch } from "./helpers.ts";
+
+afterEach(() => {
+  mock.restore();
+});
+
+const client = () => new DailyTryClient(makeToken());
+
+describe("schedules", () => {
+  test("list asks for the calendar's status codes by default", async () => {
+    const schedule = { leapTeachingScheduleId: "1" };
+    const { requests } = mockFetch([
+      { body: { data: { student: { studentTeachingSchedules: { allStudentTeachingSchedules: [schedule] } } } } },
+    ]);
+
+    expect(await client().schedules.list(2026, 12)).toEqual([schedule] as any);
+    expect(requests[0]!.body.variables).toEqual({
+      studentId: "12345",
+      year: 2026,
+      month: 12,
+      statusDivisions: CALENDAR_STATUS_DIVISIONS,
+    });
+  });
+
+  test("next returns null when no lesson is scheduled", async () => {
+    mockFetch([{ body: { data: { studentNextStudentTeachingSchedule: null } } }]);
+    expect(await client().schedules.next()).toBeNull();
+  });
+});
+
+describe("goals", () => {
+  test("create sends the due year and month", async () => {
+    const goal = { id: "g1", contents: "英検2級", dueOn: "2027-03-31", achievedAt: null, isExpired: false };
+    const { requests } = mockFetch([{ body: { data: { registerStudentGoal: { studentGoal: goal, errors: [] } } } }]);
+
+    expect(await client().goals.create({ contents: "英検2級", dueYear: 2027, dueMonth: 3 })).toEqual(goal);
+    expect(requests[0]!.body.variables.input).toEqual({ studentId: "12345", contents: "英検2級", dueOnY: 2027, dueOnM: 3 });
+  });
+});
+
+describe("objectives", () => {
+  test("achieve sends the badge and recordProgress does not", async () => {
+    const payload = { recordProgressOnStudentObjective: { studentObjective: { id: "o1" }, errors: [] } };
+    const { requests } = mockFetch([{ body: { data: payload } }, { body: { data: payload } }]);
+
+    await client().objectives.achieve("o1", "badge-1");
+    await client().objectives.recordProgress("o1");
+    expect(requests[0]!.body.variables.input).toEqual({ studentId: "12345", id: "o1", badge: "badge-1" });
+    expect(requests[1]!.body.variables.input).toEqual({ studentId: "12345", id: "o1", badge: null });
+  });
+
+  test("throws when the mutation returns no record", async () => {
+    mockFetch([{ body: { data: { deleteStudentObjective: { studentObjective: null, errors: [] } } } }]);
+    expect(client().objectives.delete("o1")).rejects.toBeInstanceOf(DailyTryMutationError);
+  });
+});
+
+describe("notifications", () => {
+  test("list returns nothing for a viewer that is not a student", async () => {
+    mockFetch([{ body: { data: { viewer: { __typename: "Teacher" } } } }]);
+    expect(await client().notifications.list()).toEqual({ lastViewedAt: null, notifications: [] });
+  });
+});
+
+describe("todos", () => {
+  test("addQuestions sends an empty memo when none is given", async () => {
+    const { requests } = mockFetch([{ body: { data: { studentCreateStudentTodos: { studentTodos: [], errors: [] } } } }]);
+
+    await client().todos.addQuestions({ questionIds: ["q1"], expiredOn: "2026-12-20" });
+    expect(requests[0]!.body.variables.input).toEqual({ questionIds: ["q1"], expiredOn: "2026-12-20", memoQuestion: "" });
+  });
+});

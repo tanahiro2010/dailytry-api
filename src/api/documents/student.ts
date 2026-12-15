@@ -59,3 +59,17 @@ export const DASHBOARD = `
     }
   }
 `;
+
+export const SURVEY = `
+  query Survey {
+    studentSurvey {
+      id
+      url
+      studentSurveyTeachers {
+        id
+        teacherCode
+        teacherName
+      }
+    }
+  }
+`;
