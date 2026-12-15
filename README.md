@@ -16,8 +16,9 @@ if (initial) {
   await client.updatePassword(process.env.DAILYTRY_PASSWORD!, "new-password");
 }
 
-const student = await client.getStudent();
-const todos = await client.getTodosByDeadline({ incompleteFirst: 50 });
+const student = await client.student.get();
+const schedules = await client.schedules.list(2026, 12);
+const todos = await client.todos.listByDeadline({ incompleteFirst: 50 });
 ```
 
 トークンを保存しておけば、ログインし直さずにセッションを復元できます。
@@ -29,27 +30,32 @@ if (client.isExpired) {
 }
 ```
 
-### メソッド一覧
+### 機能一覧
 
-| メソッド | 内容 |
+メソッドは機能ごとにまとまっています。詳しくは[ドキュメント](https://tanahiro2010.github.io/dailytry-api/api/client)を見てください。
+
+| プロパティ | 内容 |
 | --- | --- |
-| `DailyTryClient.login(id, password)` | ログイン |
-| `logout()` | ログアウト |
-| `updatePassword(oldPassword, password)` | パスワード変更（新しいトークンに切り替える） |
-| `getStudent()` | 生徒情報 |
-| `getDashboard()` | 目標・ゴール・合計学習時間・次回の授業 |
-| `getNotifications()` / `markNotificationsAsRead()` | お知らせ |
-| `getTodoDates(startDate?)` | やることがある日付と種別ごとの件数 |
-| `getTodosByDate(date, subject?)` | 指定日に登録されたやること |
-| `getTodosByDeadline(options)` | 期限順のやること（未完了・完了、ページング付き） |
-| `createTodo(input)` / `updateTodo(input)` / `deleteTodo(id)` | やることの作成・更新・削除 |
-| `setTodoUnderstandingLevel(id, level)` | 理解度だけを更新 |
-| `getStudyTime()` / `getStudyTimeSummaries(semiAnnual?)` | 学習時間 |
-| `getTeachings(year, month)` / `getLatestTeachings()` | 公開済みの授業レポート |
+| `client.student` | 生徒情報・ホーム画面・アンケート |
+| `client.notifications` | お知らせ |
+| `client.schedules` | 授業予定（カレンダー） |
+| `client.teachings` | 授業レポート・自習レポート・AI 要約 |
+| `client.todos` | やること |
+| `client.goals` / `client.objectives` | ゴール・目標 |
+| `client.exams` | テストの日程と結果 |
+| `client.stats` | 学習時間・完了したやることの数 |
+| `client.textbooks` | 本棚の教材 |
+| `client.questions` | 問題検索 |
+| `client.bookmarks` | ブックマーク |
+| `client.pastExams` | 過去問 |
+| `client.print` | 教室のプリンターで印刷 |
+| `client.ai` | AI ヒント・写真の問題の AI 解説 |
+
+0.1 からの移行は[こちら](https://tanahiro2010.github.io/dailytry-api/guide/migration-0.2)。
 
 ### 任意の GraphQL を送る
 
-専用メソッドがない操作は `request()` で送れます。引数の型は `src/api/generated/schema.ts` に、スキーマ全体は `schema/schema.json` にあります。
+専用メソッドがない操作は `request()` で送れます。引数の型は `dailytry-api` から import できます（`src/api/generated/schema.ts`）。スキーマ全体は `schema/schema.json` にあります。
 
 ```ts
 const data = await client.request<{ searchGrades: Array<{ gradeCode: string; gradeName: string }> }>(`
@@ -71,6 +77,7 @@ await client.request(document, variables, "student_query");
 | `DailyTryMaintenanceError` | メンテナンス中 |
 | `DailyTryGraphQLError` | GraphQL の `errors` が返ったとき |
 | `DailyTryMutationError` | mutation の payload に `errors` が入っていたとき |
+| `DailyTryAiError` | AI の処理の失敗・時間切れ・追加質問の上限 |
 | `DailyTryHttpError` | 通信エラー、JSON 以外の応答 |
 
 すべて `DailyTryError` を継承しています。
@@ -81,5 +88,5 @@ await client.request(document, variables, "student_query");
 bun install
 bun test        # クエリをスキーマで検証し、クライアントをモックでテストする
 bun check       # 型チェック
-bun run generate  # スキーマを取り直して schema/schema.json と src/api/generated/schema.ts を更新する
+bun run generate  # スキーマを取り直し、src/api/generated/ の型を作り直す
 ```

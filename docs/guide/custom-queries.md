@@ -1,6 +1,6 @@
 # 任意の GraphQL を送る
 
-DAILY TRY のバックエンドには Query が約 100 件、Mutation が約 100 件あります。`DailyTryClient` の専用メソッドはそのうち生徒がよく使うものだけです。それ以外の操作は `request()` で送れます。
+生徒が Web サイトで使う操作は、ほぼすべて専用メソッドになっています。GraphQL を書く必要があるのは、それ以外の操作を呼びたいときや、専用メソッドが取らないフィールドがほしいときだけです。
 
 ## request()
 
@@ -37,7 +37,7 @@ const data = await client.request<Data, Vars>(
 );
 ```
 
-`gradeCode` には `getStudent()` で取れる値などを渡します。
+`gradeCode` には `client.student.get()` で取れる値などを渡します。
 
 ## スキーマを調べる
 
@@ -47,7 +47,7 @@ const data = await client.request<Data, Vars>(
 
 ## student_query エンドポイント
 
-バックエンドには、スキーマが同じエンドポイントが 2 つあります。Web サイトは、ほとんどの操作で `graphql` を使い、問題ページでは `student_query` を使います。`student_query` に送るときは、第 3 引数で指定します。
+バックエンドには GraphQL のエンドポイントが 2 つあります。Web サイトは、ほとんどの操作で `graphql` を使い、問題ページの AI 機能では `student_query` を使います。`student_query` には `graphql` にない操作（`studentRequestLmsHint` など）があり、スキーマはログインしないと取得できません。`student_query` に送るときは、第 3 引数で指定します。
 
 ```ts
 await client.request(document, variables, "student_query");
