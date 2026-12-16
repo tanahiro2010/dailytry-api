@@ -9,8 +9,8 @@ import {
 export const DEFAULT_BASE_URL = "https://backend.dailytry.trygroup.co.jp";
 
 /**
- * The backend exposes two GraphQL endpoints with the same schema.
- * The web app uses `graphql` for almost everything and `student_query` for the question pages.
+ * The backend exposes two GraphQL endpoints. The web app uses `graphql` for almost everything,
+ * and `student_query` for the AI features on the problem pages, which only exist there.
  */
 export type GraphQLEndpoint = "graphql" | "student_query";
 

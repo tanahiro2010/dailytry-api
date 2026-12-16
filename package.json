@@ -1,6 +1,6 @@
 {
   "name": "dailytry-api",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Unofficial API client for DAILY TRY (https://student.dailytry.trygroup.co.jp/)",
   "homepage": "https://tanahiro2010.github.io/dailytry-api/",
   "repository": {
@@ -27,14 +27,15 @@
     "api-client"
   ],
   "scripts": {
-    "build": "bun build src/index.ts --outdir dist --target node --format esm && tsc -p tsconfig.build.json",
+    "build": "rm -rf dist && bun build src/index.ts --outdir dist --target node --format esm && tsc -p tsconfig.build.json",
     "prepublishOnly": "bun run typecheck && bun test && bun run build",
-    "generate": "bun scripts/generate-schema.ts",
+    "generate": "bun scripts/generate-schema.ts && bun scripts/generate-operations.ts",
     "test": "bun test",
     "typecheck": "bun check",
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
-    "docs:preview": "vitepress preview docs"
+    "docs:preview": "vitepress preview docs",
+    "generate:operations": "bun scripts/generate-operations.ts"
   },
   "devDependencies": {
     "@types/bun": "latest",

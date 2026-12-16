@@ -66,3 +66,15 @@ export class DailyTryMutationError extends DailyTryError {
     this.errors = errors;
   }
 }
+
+/** Thrown when an AI request fails, is rejected, or takes too long. */
+export class DailyTryAiError extends DailyTryError {
+  /** The backend's error code, `"timeout"` when polling gave up, or `"limit"` when no more follow-up questions are allowed. */
+  readonly code: string | null;
+
+  constructor(message: string, code: string | null = null) {
+    super(message);
+    this.name = "DailyTryAiError";
+    this.code = code;
+  }
+}

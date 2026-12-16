@@ -31,11 +31,15 @@ Content-Type: application/json
 
 GraphQL のリクエストには `Authorization: Bearer <token>` を付けます。生徒向けのクエリの多くは `studentId` を引数に取ります。この値は JWT の `sub` で、`DailyTryClient` が自動で渡します。
 
-## クエリの出どころ
+## クエリと型
 
-`DailyTryClient` のメソッドが送るクエリは、Web サイトで実際に使われているものを元にしています。すべてのクエリは、テストでスキーマに照らして検証しています。
+各メソッドが送るクエリは、Web サイトで実際に使われているものを元にしています。クエリは `src/api/documents/` に機能ごとに置いてあります。
 
-スキーマが変わったときは、次のコマンドで型を作り直します。テストが失敗すれば、使っているクエリが影響を受けています。
+戻り値の型は、クエリとスキーマから `scripts/generate-operations.ts` で生成しています（`src/api/generated/operations.ts`）。生成の際にすべてのクエリをスキーマで検証するので、存在しないフィールドを書くと生成が失敗します。
+
+例外は AI 機能です。AI 機能が使う `student_query` エンドポイントは、ログインしないとスキーマを取得できません。そのため、AI 機能のクエリ（`src/api/documents/student-query/`）は Web サイトの JavaScript から写したもので、型も手で書いています。
+
+スキーマが変わったときは、次のコマンドで型を作り直します。生成やテストが失敗すれば、使っているクエリが影響を受けています。
 
 ```sh
 bun run generate
